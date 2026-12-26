@@ -18,7 +18,7 @@ from src.seeds import SEEDS
 
 FIGURES = RESULTS.parent / "figures"
 SUMMARY_FIELDS = ["dataset", "parameter", "value", "n_seeds", "mean_auc", "std_auc",
-                  "mean_diff", "p_value", "p_holm", "significant"]
+                  "mean_diff", "std_diff", "seeds_higher", "p_value", "p_holm", "significant"]
 ALPHA = 0.05
 
 # file name and axis label of each hyperparameter
@@ -66,8 +66,9 @@ def summarize(runs):
         values = [np.array([auc[run_key(dataset, s, c)] for s in seeds]) for c in CONFIGS]
         default = values[0]
         p_values = [wilcoxon(v, default).pvalue for v in values[1:]]
-        tests = [("", "", "", "")] + [
-            (round((v - default).mean(), 6), f"{p:.4g}", f"{q:.4g}", "yes" if q < ALPHA else "no")
+        tests = [("",) * 6] + [
+            (round((v - default).mean(), 6), round((v - default).std(ddof=1), 6), int((v > default).sum()),
+             f"{p:.4g}", f"{q:.4g}", "yes" if q < ALPHA else "no")
             for v, p, q in zip(values[1:], p_values, holm(p_values))]
         for config, v, test in zip(CONFIGS, values, tests):
             (name, value), = config.items()
