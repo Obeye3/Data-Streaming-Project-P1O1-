@@ -47,8 +47,11 @@ def holm(p_values):
     return corrected
 
 
-def summarize(runs):
-    """One row per dataset and configuration. Every test is paired over the seeds, against the default."""
+def summarize(runs, configs=CONFIGS):
+    """One row per dataset and configuration. Every test is paired over the seeds, against the default.
+
+    configs starts with the default. Each other configuration changes one hyperparameter.
+    """
     auc = {}
     for key, value, _ in runs:
         if key in auc:
@@ -58,21 +61,21 @@ def summarize(runs):
     rows = []
     for dataset in DATASETS:
         # only the seeds available for all configurations, so that every mean uses the same seeds
-        seeds = [s for s in SEEDS if all(run_key(dataset, s, c) in auc for c in CONFIGS)]
+        seeds = [s for s in SEEDS if all(run_key(dataset, s, c) in auc for c in configs)]
         if len(seeds) < len(SEEDS):
             print(f"WARNING: {dataset} has {len(seeds)} complete seeds instead of {len(SEEDS)}")
         if len(seeds) < 2:
             continue
-        values = [np.array([auc[run_key(dataset, s, c)] for s in seeds]) for c in CONFIGS]
+        values = [np.array([auc[run_key(dataset, s, c)] for s in seeds]) for c in configs]
         default = values[0]
         p_values = [wilcoxon(v, default).pvalue for v in values[1:]]
         tests = [("",) * 6] + [
             (round((v - default).mean(), 6), round((v - default).std(ddof=1), 6), int((v > default).sum()),
              f"{p:.4g}", f"{q:.4g}", "yes" if q < ALPHA else "no")
             for v, p, q in zip(values[1:], p_values, holm(p_values))]
-        for config, v, test in zip(CONFIGS, values, tests):
+        for config, v, test in zip(configs, values, tests):
             (name, value), = config.items()
-            if config == CONFIGS[0]:
+            if config == configs[0]:
                 name, value = "default", ""
             rows.append([dataset, name, value, len(seeds), round(v.mean(), 6), round(v.std(ddof=1), 6), *test])
     return [dict(zip(SUMMARY_FIELDS, row)) for row in rows]

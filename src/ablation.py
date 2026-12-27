@@ -87,9 +87,9 @@ def remaining_time(keys, times: dict, sizes: dict, jobs: int) -> str:
     return f"{int(seconds // 3600)} h {int(seconds % 3600 // 60):02d} min {int(seconds % 60):02d} s"
 
 
-def report(expected: list, out: Path, failed: dict) -> bool:
+def report(expected: list, paths: list, failed: dict) -> bool:
     """Print missing, duplicate and failed runs. Return True if there is no problem."""
-    counts = Counter(key for key, _, _ in read_runs(DEPTH_CSV, out))
+    counts = Counter(key for key, _, _ in read_runs(*paths))
     problems = {
         "Missing": [k for k in expected if counts[k] == 0],
         "Duplicate": [k for k in expected if counts[k] > 1],
@@ -105,20 +105,22 @@ def report(expected: list, out: Path, failed: dict) -> bool:
     return not any(problems.values())
 
 
-def main(argv=None) -> int:
+def main(argv=None, configs=None, saved_csvs=(DEPTH_CSV,), default_out=ABLATION_CSV) -> int:
+    """Run a grid. The runs found in saved_csvs or in the output file are not done again."""
+    configs = configs or CONFIGS
     parser = argparse.ArgumentParser()
     parser.add_argument("--jobs", type=int, default=4, help="number of parallel processes")
     parser.add_argument("--datasets", nargs="+", default=DATASETS)
     parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
-    parser.add_argument("--out", type=Path, default=ABLATION_CSV)
+    parser.add_argument("--out", type=Path, default=default_out)
     args = parser.parse_args(argv)
 
     sizes = {d: len(load_dataset(d)[0]) for d in args.datasets}  # also stops now if a dataset is missing
     args.out.parent.mkdir(parents=True, exist_ok=True)
     drop_incomplete_line(args.out)
 
-    jobs = {run_key(d, s, c): (d, s, c) for s in args.seeds for d in args.datasets for c in CONFIGS}
-    saved = read_runs(DEPTH_CSV, args.out)
+    jobs = {run_key(d, s, c): (d, s, c) for s in args.seeds for d in args.datasets for c in configs}
+    saved = read_runs(*saved_csvs, args.out)
     done = {key for key, _, _ in saved}
     todo = {key: job for key, job in jobs.items() if key not in done}
     times = defaultdict(list)  # only used to estimate the remaining time
@@ -162,7 +164,7 @@ def main(argv=None) -> int:
             for process in multiprocessing.active_children():
                 process.terminate()
 
-    return 0 if report(list(jobs), args.out, failed) else 1
+    return 0 if report(list(jobs), [*saved_csvs, args.out], failed) else 1
 
 
 if __name__ == "__main__":
