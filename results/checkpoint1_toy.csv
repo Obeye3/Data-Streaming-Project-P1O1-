@@ -1,0 +1,6 @@
+method,dataset,seed,config,auc,time
+oifor,toy,42,"{""num_trees"": 8}",0.927529,2.513
+asdifor,toy,42,"{""num_trees"": 8}",0.991892,44.755
+hst,toy,42,"{""max_depth"": 8, ""num_trees"": 8}",0.907075,0.528
+rrcf,toy,42,"{""num_trees"": 8}",0.986664,36.112
+loda,toy,42,"{""num_random_cuts"": 8}",0.5,7.027
