@@ -1,0 +1,5 @@
+dataset,method,seed,n_samples,warmup,quick,roc_auc,time_seconds
+synthetic_smoke,asdIFOR,42,4000,2048,True,0.9993894694380393,49.27057090700055
+synthetic_smoke,HST,42,4000,2048,True,0.9933713824701413,0.3219823789995644
+synthetic_smoke,RRCF,42,4000,2048,True,0.962332444793319,23.87627721700028
+synthetic_smoke,LODA,42,4000,2048,True,0.5,4.808393720000822
