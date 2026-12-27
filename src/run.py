@@ -26,7 +26,13 @@ def run_once(method: str, dataset: str, seed: int, config: dict):
         X, y = shuffle_data(X, y, seed)
 
     set_seed(seed)
-    model = METHODS[method](**config)
+    # HST's original benchmark initializes bounds from the complete dataset.
+    # This reproduces the authors' protocol, not strictly causal calibration.
+    model_config = dict(config)
+    if method == "hst":
+        model_config["feature_mins"] = X.min(axis=0)
+        model_config["feature_maxes"] = X.max(axis=0)
+    model = METHODS[method](**model_config)
     scores = []
     start = perf_counter()
     for i in range(0, len(X), BATCH_SIZE):
