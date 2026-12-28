@@ -1,0 +1,57 @@
+{
+  "batch_size": 100,
+  "configs": {
+    "asdifor": {
+      "max_samples": 256,
+      "num_trees": 32,
+      "window_size": 2048
+    },
+    "hst": {
+      "max_depth": 15,
+      "num_trees": 32,
+      "window_size": 250
+    },
+    "loda": {
+      "num_bins": 100,
+      "num_random_cuts": 32
+    },
+    "oifor": {
+      "max_leaf_samples": 32,
+      "num_trees": 32,
+      "paper_depth": false,
+      "window_size": 2048
+    },
+    "rrcf": {
+      "num_trees": 32,
+      "shingle_size": 1,
+      "tree_size": 256
+    }
+  },
+  "data_order": "same seed and shuffled order across methods; stationary datasets only",
+  "git_commit": "6bbe5e00cca98b901507b384bbc83df005adfa3b",
+  "hst_bounds": "complete dataset, as in authors' code; not causal calibration",
+  "large_rrcf_seeds": [
+    0
+  ],
+  "large_seeds": [
+    0,
+    1,
+    2
+  ],
+  "metric": "cumulative ROC-AUC over stream",
+  "note": "Reduced reproduction; runner uses fixed batches of size 100. Original scripts use near-equal array_split batches and additional evaluations.",
+  "scoring": "learn each batch, then score that batch",
+  "small_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "timing": "learn/score loop, excludes construction"
+}
