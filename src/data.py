@@ -5,8 +5,8 @@ import numpy as np
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
-# Streams with real drift: their order has a meaning, so they are never shuffled.
-NON_STATIONARY = {"insects"}
+# Drift streams keep their original chronology in the experiment runner.
+NON_STATIONARY = {"insects", "insects_10", "synthetic_drift"}
 
 
 def make_toy(n: int = 5000, d: int = 5):
