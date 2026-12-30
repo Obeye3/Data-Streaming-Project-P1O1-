@@ -253,3 +253,28 @@ rrcf,smtp,2,"{""num_trees"": 32, ""shingle_size"": 1, ""tree_size"": 256}",0.909
 loda,smtp,0,"{""num_bins"": 100, ""num_random_cuts"": 32}",0.5,402.735
 loda,smtp,1,"{""num_bins"": 100, ""num_random_cuts"": 32}",0.5,408.724
 loda,smtp,2,"{""num_bins"": 100, ""num_random_cuts"": 32}",0.5,396.023
+oifor,mulcross,0,"{""max_leaf_samples"": 32, ""num_trees"": 32, ""paper_depth"": false, ""window_size"": 2048}",0.997029,188.083
+asdifor,mulcross,0,"{""max_samples"": 256, ""num_trees"": 32, ""window_size"": 2048}",0.951994,490.844
+hst,mulcross,0,"{""max_depth"": 15, ""num_trees"": 32, ""window_size"": 250}",0.010105,1649.687
+rrcf,mulcross,0,"{""num_trees"": 32, ""shingle_size"": 1, ""tree_size"": 256}",0.826089,7006.166
+loda,mulcross,0,"{""num_bins"": 100, ""num_random_cuts"": 32}",0.5,1566.179
+oifor,fraud,0,"{""max_leaf_samples"": 32, ""num_trees"": 32, ""paper_depth"": false, ""window_size"": 2048}",0.930464,188.316
+asdifor,fraud,0,"{""max_samples"": 256, ""num_trees"": 32, ""window_size"": 2048}",0.942578,521.417
+hst,fraud,0,"{""max_depth"": 15, ""num_trees"": 32, ""window_size"": 250}",0.920506,1796.63
+rrcf,fraud,0,"{""num_trees"": 32, ""shingle_size"": 1, ""tree_size"": 256}",0.954173,10412.893
+loda,fraud,0,"{""num_bins"": 100, ""num_random_cuts"": 32}",0.5,1702.973
+oifor,forestcover,0,"{""max_leaf_samples"": 32, ""num_trees"": 32, ""paper_depth"": false, ""window_size"": 2048}",0.820349,149.285
+asdifor,forestcover,0,"{""max_samples"": 256, ""num_trees"": 32, ""window_size"": 2048}",0.864293,296.57
+hst,forestcover,0,"{""max_depth"": 15, ""num_trees"": 32, ""window_size"": 250}",0.705764,1217.489
+rrcf,forestcover,0,"{""num_trees"": 32, ""shingle_size"": 1, ""tree_size"": 256}",0.922457,5249.142
+loda,forestcover,0,"{""num_bins"": 100, ""num_random_cuts"": 32}",0.5,1082.328
+oifor,http,0,"{""max_leaf_samples"": 32, ""num_trees"": 32, ""paper_depth"": false, ""window_size"": 2048}",0.999799,304.305
+asdifor,http,0,"{""max_samples"": 256, ""num_trees"": 32, ""window_size"": 2048}",0.998889,758.365
+hst,http,0,"{""max_depth"": 15, ""num_trees"": 32, ""window_size"": 250}",0.985822,2807.265
+rrcf,http,0,"{""num_trees"": 32, ""shingle_size"": 1, ""tree_size"": 256}",0.995381,12910.054
+loda,http,0,"{""num_bins"": 100, ""num_random_cuts"": 32}",0.5,2757.0
+oifor,donors,0,"{""max_leaf_samples"": 32, ""num_trees"": 32, ""paper_depth"": false, ""window_size"": 2048}",0.804886,478.145
+asdifor,donors,0,"{""max_samples"": 256, ""num_trees"": 32, ""window_size"": 2048}",0.770688,805.584
+hst,donors,0,"{""max_depth"": 15, ""num_trees"": 32, ""window_size"": 250}",0.761653,3126.069
+rrcf,donors,0,"{""num_trees"": 32, ""shingle_size"": 1, ""tree_size"": 256}",0.613603,8349.54
+loda,donors,0,"{""num_bins"": 100, ""num_random_cuts"": 32}",0.5,3129.366

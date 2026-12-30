@@ -1,0 +1,22 @@
+{
+  "anomalies": 2211,
+  "anomaly_fraction": 0.003896048972859816,
+  "dataset": "http",
+  "note": "Public branch download, file bytes identified by SHA-256; no verified source commit pin.",
+  "npz_sha256": "15c6ddfcb837c8bd2ef4173298c855992794c0da95233c9e6897c25fcaaa1827",
+  "paper_shape": [
+    567497,
+    3
+  ],
+  "raw_sha256": "2dfebda4d6b38b7e776283491002e503351feac5b0efdb325500af8c5af22a65",
+  "retrieved_utc": "2026-12-29T12:06:53.672662+00:00",
+  "shape": [
+    567498,
+    3
+  ],
+  "source_kind": "Online Isolation Forest authors' data",
+  "source_path": "datasets/stationary/ifor/Http.csv",
+  "source_ref": "main",
+  "source_repo": "ineveLoppiliF/Online-Isolation-Forest",
+  "source_url": "https://media.githubusercontent.com/media/ineveLoppiliF/Online-Isolation-Forest/main/datasets/stationary/ifor/Http.csv"
+}

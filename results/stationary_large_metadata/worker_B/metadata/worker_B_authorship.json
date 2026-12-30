@@ -1,0 +1,9 @@
+{
+  "benchmark_code_commit": "6bbe5e00cca98b901507b384bbc83df005adfa3b",
+  "dataset_policy": "Use resolvable public source branch; record source URL, retrieval date, raw SHA-256 and NPZ SHA-256 per dataset. Prefer the Online Isolation Forest authors; for Fraud and Donors use the cited DevNet source if needed; ADBench only as a documented alternative.",
+  "policy_version": 2,
+  "previous_api_reference": {
+    "commit": "a3a2428cc78ef603a111a148a12e25d2cb3788a8",
+    "tree": "d39db708298782aef4a1b55979f4b3605c312781"
+  }
+}

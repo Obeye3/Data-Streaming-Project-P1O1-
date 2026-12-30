@@ -1,0 +1,581 @@
+{
+  "actual_seeds_per_dataset_method": {
+    "annthyroid": {
+      "asdifor": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hst": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "loda": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "oifor": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rrcf": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "donors": {
+      "asdifor": [
+        0
+      ],
+      "hst": [
+        0
+      ],
+      "loda": [
+        0
+      ],
+      "oifor": [
+        0
+      ],
+      "rrcf": [
+        0
+      ]
+    },
+    "forestcover": {
+      "asdifor": [
+        0
+      ],
+      "hst": [
+        0
+      ],
+      "loda": [
+        0
+      ],
+      "oifor": [
+        0
+      ],
+      "rrcf": [
+        0
+      ]
+    },
+    "fraud": {
+      "asdifor": [
+        0
+      ],
+      "hst": [
+        0
+      ],
+      "loda": [
+        0
+      ],
+      "oifor": [
+        0
+      ],
+      "rrcf": [
+        0
+      ]
+    },
+    "http": {
+      "asdifor": [
+        0
+      ],
+      "hst": [
+        0
+      ],
+      "loda": [
+        0
+      ],
+      "oifor": [
+        0
+      ],
+      "rrcf": [
+        0
+      ]
+    },
+    "mammography": {
+      "asdifor": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hst": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "loda": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "oifor": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rrcf": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "mulcross": {
+      "asdifor": [
+        0
+      ],
+      "hst": [
+        0
+      ],
+      "loda": [
+        0
+      ],
+      "oifor": [
+        0
+      ],
+      "rrcf": [
+        0
+      ]
+    },
+    "nyc_taxi_shingle": {
+      "asdifor": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hst": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "loda": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "oifor": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rrcf": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "satellite": {
+      "asdifor": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hst": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "loda": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "oifor": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rrcf": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "shuttle": {
+      "asdifor": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hst": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "loda": [
+        0,
+        1,
+        2
+      ],
+      "oifor": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rrcf": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "smtp": {
+      "asdifor": [
+        0,
+        1,
+        2
+      ],
+      "hst": [
+        0,
+        1,
+        2
+      ],
+      "loda": [
+        0,
+        1,
+        2
+      ],
+      "oifor": [
+        0,
+        1,
+        2
+      ],
+      "rrcf": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "batch_size": 100,
+  "configs": {
+    "asdifor": {
+      "max_samples": 256,
+      "num_trees": 32,
+      "window_size": 2048
+    },
+    "hst": {
+      "max_depth": 15,
+      "num_trees": 32,
+      "window_size": 250
+    },
+    "loda": {
+      "num_bins": 100,
+      "num_random_cuts": 32
+    },
+    "oifor": {
+      "max_leaf_samples": 32,
+      "num_trees": 32,
+      "paper_depth": false,
+      "window_size": 2048
+    },
+    "rrcf": {
+      "num_trees": 32,
+      "shingle_size": 1,
+      "tree_size": 256
+    }
+  },
+  "data_order": "same seed and shuffled order across methods; stationary datasets only",
+  "git_commit": "6bbe5e00cca98b901507b384bbc83df005adfa3b",
+  "hst_bounds": "complete dataset, as in authors' code; not causal calibration",
+  "initial_planned_large_rrcf_seeds": [
+    0
+  ],
+  "initial_planned_large_seeds": [
+    0,
+    1,
+    2
+  ],
+  "initial_planned_small_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "limitations": [
+    "Four datasets have 10 matched seeds; Shuttle and SMTP have 3; five large datasets have 1.",
+    "The authors report 30 runs.",
+    "Annthyroid public file contains 7200, not 6832, rows; HTTP contains 567498, not 567497.",
+    "Large workers A and C used sequential execution on different CPU runtimes; B used concurrent datasets. Timing comparisons are descriptive and hardware-dependent.",
+    "Large-source SHA-256 and per-run hardware metadata are in stationary_large_metadata. The small-run CSV was exported without the per-run hashes.",
+    "All methods use learn-then-score batches and HST full-stream bounds, matching the team protocol rather than causal calibration."
+  ],
+  "matched_runs": 255,
+  "matched_seeds_per_dataset": {
+    "annthyroid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "donors": [
+      0
+    ],
+    "forestcover": [
+      0
+    ],
+    "fraud": [
+      0
+    ],
+    "http": [
+      0
+    ],
+    "mammography": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "mulcross": [
+      0
+    ],
+    "nyc_taxi_shingle": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "satellite": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "shuttle": [
+      0,
+      1,
+      2
+    ],
+    "smtp": [
+      0,
+      1,
+      2
+    ]
+  },
+  "metric": "cumulative ROC-AUC over stream",
+  "note": "Reduced reproduction; runner uses fixed batches of size 100. Original scripts use near-equal array_split batches and additional evaluations.",
+  "plan_note": "Original protocol file records the initial target. This companion file describes the completed reduced reproduction.",
+  "raw_runs": 279,
+  "scoring": "learn each batch, then score that batch",
+  "timing": "learn/score loop, excludes construction",
+  "workers": {
+    "A": {
+      "archive_sha256": "ce46fb42cb96e07acf3171c67d21f4a09ce686e6748ec5552eaf8946eb30d0f5",
+      "datasets": [
+        "mulcross",
+        "fraud"
+      ],
+      "n_runs": 10
+    },
+    "B": {
+      "archive_sha256": "b275539ce048378ada36f44a2119c9b4b0a1833afd397c90f13d95d4706b34bc",
+      "datasets": [
+        "http",
+        "donors"
+      ],
+      "n_runs": 10
+    },
+    "C": {
+      "archive_sha256": "e107087eca9a881aa68ad662c27f421729815739d5795af5eca18c601b6f0759",
+      "datasets": [
+        "forestcover"
+      ],
+      "n_runs": 5
+    }
+  }
+}

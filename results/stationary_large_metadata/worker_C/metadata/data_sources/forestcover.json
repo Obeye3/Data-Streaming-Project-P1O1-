@@ -1,0 +1,22 @@
+{
+  "anomalies": 2747,
+  "anomaly_fraction": 0.009603283365029646,
+  "dataset": "forestcover",
+  "note": "Public branch download, file bytes identified by SHA-256; no verified source commit pin.",
+  "npz_sha256": "426de902867c20ed66b60cfe445d08578e446eb80dee8288ca89a80b61e3e813",
+  "paper_shape": [
+    286048,
+    10
+  ],
+  "raw_sha256": "e87af318e50ee87d69ff8cf61e2637964fc84460b2874720318d2888810438e2",
+  "retrieved_utc": "2026-12-30T15:04:26.120956+00:00",
+  "shape": [
+    286048,
+    10
+  ],
+  "source_kind": "Online Isolation Forest authors' data",
+  "source_path": "datasets/stationary/ifor/ForestCover.csv",
+  "source_ref": "main",
+  "source_repo": "ineveLoppiliF/Online-Isolation-Forest",
+  "source_url": "https://media.githubusercontent.com/media/ineveLoppiliF/Online-Isolation-Forest/main/datasets/stationary/ifor/ForestCover.csv"
+}

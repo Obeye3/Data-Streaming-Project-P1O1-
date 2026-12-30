@@ -1,0 +1,6 @@
+method,dataset,seed,config,auc,time
+asdifor,forestcover,0,"{""max_samples"": 256, ""num_trees"": 32, ""window_size"": 2048}",0.864293,296.57
+hst,forestcover,0,"{""max_depth"": 15, ""num_trees"": 32, ""window_size"": 250}",0.705764,1217.489
+loda,forestcover,0,"{""num_bins"": 100, ""num_random_cuts"": 32}",0.5,1082.328
+oifor,forestcover,0,"{""max_leaf_samples"": 32, ""num_trees"": 32, ""paper_depth"": false, ""window_size"": 2048}",0.820349,149.285
+rrcf,forestcover,0,"{""num_trees"": 32, ""shingle_size"": 1, ""tree_size"": 256}",0.922457,5249.142

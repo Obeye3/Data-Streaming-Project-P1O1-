@@ -1,0 +1,22 @@
+{
+  "anomalies": 26214,
+  "anomaly_fraction": 0.09999847412109375,
+  "dataset": "mulcross",
+  "note": "Public branch download, file bytes identified by SHA-256; no verified source commit pin.",
+  "npz_sha256": "b5f40e00b33715a61ab1b712b522c45bc5de085e44250ad83e6d4736416c8923",
+  "paper_shape": [
+    262144,
+    4
+  ],
+  "raw_sha256": "fa39482acb49580389b5dcb196b01a438cd3c5a6893d788d1074f9669f148cc1",
+  "retrieved_utc": "2026-12-29T16:01:37.991300+00:00",
+  "shape": [
+    262144,
+    4
+  ],
+  "source_kind": "Online Isolation Forest authors' data",
+  "source_path": "datasets/stationary/ifor/Mulcross.csv",
+  "source_ref": "main",
+  "source_repo": "ineveLoppiliF/Online-Isolation-Forest",
+  "source_url": "https://media.githubusercontent.com/media/ineveLoppiliF/Online-Isolation-Forest/main/datasets/stationary/ifor/Mulcross.csv"
+}

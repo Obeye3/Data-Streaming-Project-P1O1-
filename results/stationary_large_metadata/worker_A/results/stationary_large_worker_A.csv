@@ -1,0 +1,11 @@
+method,dataset,seed,config,auc,time
+asdifor,fraud,0,"{""max_samples"": 256, ""num_trees"": 32, ""window_size"": 2048}",0.942578,521.417
+hst,fraud,0,"{""max_depth"": 15, ""num_trees"": 32, ""window_size"": 250}",0.920506,1796.63
+loda,fraud,0,"{""num_bins"": 100, ""num_random_cuts"": 32}",0.5,1702.973
+oifor,fraud,0,"{""max_leaf_samples"": 32, ""num_trees"": 32, ""paper_depth"": false, ""window_size"": 2048}",0.930464,188.316
+rrcf,fraud,0,"{""num_trees"": 32, ""shingle_size"": 1, ""tree_size"": 256}",0.954173,10412.893
+asdifor,mulcross,0,"{""max_samples"": 256, ""num_trees"": 32, ""window_size"": 2048}",0.951994,490.844
+hst,mulcross,0,"{""max_depth"": 15, ""num_trees"": 32, ""window_size"": 250}",0.010105,1649.687
+loda,mulcross,0,"{""num_bins"": 100, ""num_random_cuts"": 32}",0.5,1566.179
+oifor,mulcross,0,"{""max_leaf_samples"": 32, ""num_trees"": 32, ""paper_depth"": false, ""window_size"": 2048}",0.997029,188.083
+rrcf,mulcross,0,"{""num_trees"": 32, ""shingle_size"": 1, ""tree_size"": 256}",0.826089,7006.166

@@ -1,0 +1,22 @@
+{
+  "anomalies": 492,
+  "anomaly_fraction": 0.001727485630620034,
+  "dataset": "fraud",
+  "note": "Public branch download, file bytes identified by SHA-256; no verified source commit pin.",
+  "npz_sha256": "cb6c57d338ef029874080cbeab293274f3ea9a0bccc919ba646abcb2dda30eab",
+  "paper_shape": [
+    284807,
+    29
+  ],
+  "raw_sha256": "770a24c09aaff8cc21252e94cbc63e22359de5fd4681abc08c38adfa2d5038d0",
+  "retrieved_utc": "2026-12-29T16:01:51.505887+00:00",
+  "shape": [
+    284807,
+    29
+  ],
+  "source_kind": "Online Isolation Forest authors' data",
+  "source_path": "datasets/stationary/hst/fraud.csv",
+  "source_ref": "main",
+  "source_repo": "ineveLoppiliF/Online-Isolation-Forest",
+  "source_url": "https://media.githubusercontent.com/media/ineveLoppiliF/Online-Isolation-Forest/main/datasets/stationary/hst/fraud.csv"
+}
