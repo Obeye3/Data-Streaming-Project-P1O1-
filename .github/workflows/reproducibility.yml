@@ -1,0 +1,60 @@
+name: Reproducibility and Docker smoke tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build pinned Python 3.10 image
+        run: docker build --tag p1o1-ci .
+
+      - name: Run existing test suite
+        run: docker run --rm p1o1-ci
+
+      - name: Smoke-test benchmark runner on generated toy data
+        run: docker run --rm p1o1-ci python -m src.run --method oifor --dataset toy --seeds 0 --out /tmp/p1o1_smoke.csv
+
+      - name: Regenerate and verify stationary analysis
+        run: |
+          docker run --rm -i p1o1-ci sh -ec '
+            python -m src.analyze_stationary --out /tmp/p1o1_analysis --figures /tmp/p1o1_figures
+            python - << "PY"
+          import json
+          from pathlib import Path
+          import pandas as pd
+
+          committed = Path("results")
+          regenerated = Path("/tmp/p1o1_analysis")
+          for name in (
+              "stationary_summary.csv",
+              "stationary_paper_comparison.csv",
+              "stationary_rank_summary.csv",
+              "stationary_speedups.csv",
+              "stationary_nemenyi.csv",
+          ):
+              expected = pd.read_csv(committed / name)
+              actual = pd.read_csv(regenerated / name)
+              pd.testing.assert_frame_equal(expected, actual, check_dtype=False, check_exact=False, rtol=1e-6, atol=1e-8)
+              print("Verified:", name)
+
+          stats = json.loads((regenerated / "stationary_statistics.json").read_text())
+          assert stats["raw_runs"] == 279
+          assert stats["matched_runs"] == 255
+          assert stats["oifor_fastest_datasets"] == 11
+          assert len(list(Path("/tmp/p1o1_figures").glob("stationary_*.png"))) == 4
+          assert len(list(Path("/tmp/p1o1_figures").glob("stationary_*.pdf"))) == 4
+          print("Verified 279 raw runs, 255 matched runs, and all eight figure files.")
+          PY
+          '
