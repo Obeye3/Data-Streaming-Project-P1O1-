@@ -10,7 +10,7 @@
 - `results/stationary_reference_paper.csv`: Table 4 reference values, from the ICML 2024 paper.
 - `results/stationary_summary.csv`, `stationary_paper_comparison.csv`, `stationary_rank_summary.csv`, `stationary_speedups.csv`, `stationary_nemenyi.csv`, `stationary_statistics.json`: generated outputs.
 - `figures/stationary_*.pdf` and `.png`: direct AUC comparison, log-scale runtime, and critical-difference diagrams.
-- `report/person_b.md`: experimental setup, interpretation, limitations and contribution draft.
+- `report/person_b.md`: experimental setup, interpretation, limitations and contribution section.
 
 ## Regenerate summary and figures
 
@@ -41,7 +41,7 @@ The five large datasets have only one seed due to compute cost. LODA returns ROC
 
 ## Automated Docker verification
 
-The GitHub Actions workflow `.github/workflows/reproducibility.yml` builds the existing Python 3.10 Dockerfile, runs the test suite, executes a short generated-toy-data smoke test, regenerates the stationary analysis from the committed results, and compares the five generated tables to the committed tables with numerical tolerance. It checks the raw/matched run counts and all eight figures. It does not need the real datasets or Colab Pro. Once pushed to GitHub, check the **Actions** tab for the `Reproducibility and Docker smoke tests` workflow. A green run confirms these smoke checks, not a new execution of the full 279-run benchmark.
+The GitHub Actions workflow `.github/workflows/reproducibility.yml` builds the existing Python 3.10 Dockerfile, runs the test suite, executes a short generated-toy-data smoke test, regenerates the stationary analysis from the committed results, and compares the five generated tables to the committed tables with numerical tolerance. It checks the raw/matched run counts and all eight figures. It does not need the real datasets or Colab Pro. Check the [Reproducibility and Docker smoke tests workflow](https://github.com/Obeye3/Data-Streaming-Project-P1O1-/actions/workflows/reproducibility.yml) for its recorded status. A green run confirms these smoke checks, not a new execution of the full 279-run benchmark.
 
 To reproduce the Docker verification locally when Docker is available:
 
@@ -52,4 +52,4 @@ docker run --rm p1o1-ci python -m src.run --method oifor --dataset toy --seeds 0
 docker run --rm p1o1-ci python -m src.analyze_stationary --out /tmp/p1o1_analysis --figures /tmp/p1o1_figures
 ```
 
-The committed stationary analysis was independently regenerated from a fresh `git archive` of commit `45a0da9` on Windows: all five numerical output tables agreed with their committed counterparts (relative tolerance 1e-6, absolute tolerance 1e-8), and all eight figures were recreated. That check used the available Python 3.15 environment because the pinned Python 3.10 packages could not be downloaded in the restricted session. The Docker and pinned-dependency tests require a successful GitHub Actions run; do not describe them as passed until the workflow finishes successfully.
+The committed stationary analysis was independently regenerated from a fresh `git archive` of commit `45a0da9` on Windows: all five numerical output tables agreed with their committed counterparts (relative tolerance 1e-6, absolute tolerance 1e-8), and all eight figures were recreated. That analysis-only check used Python 3.15 on Windows rather than the pinned Python 3.10 environment. The Docker and pinned-dependency checks are separate; their status is recorded by the GitHub Actions workflow.

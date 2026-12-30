@@ -6,3 +6,10 @@ __pycache__/
 .DS_Store
 data/*
 !data/.gitkeep
+
+# Local smoke runs, verification outputs and environment secrets
+results/verification/
+results/runs.csv
+.env
+.env.*
+!.env.example
