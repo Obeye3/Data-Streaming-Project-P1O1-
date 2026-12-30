@@ -1,0 +1,157 @@
+{
+  "raw_runs": 279,
+  "matched_runs": 255,
+  "matched_seeds": {
+    "satellite": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "annthyroid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "nyc_taxi_shingle": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "mammography": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "shuttle": [
+      0,
+      1,
+      2
+    ],
+    "smtp": [
+      0,
+      1,
+      2
+    ],
+    "mulcross": [
+      0
+    ],
+    "fraud": [
+      0
+    ],
+    "forestcover": [
+      0
+    ],
+    "http": [
+      0
+    ],
+    "donors": [
+      0
+    ]
+  },
+  "auc_mae_all": 0.023204572727272738,
+  "auc_mae_without_loda": 0.008869352272727284,
+  "oifor_auc_mae": 0.011625818181818211,
+  "oifor_fastest_datasets": 11,
+  "loda_auc_equals_half": 51,
+  "loda_runs": 51,
+  "tests": [
+    {
+      "group": "all_methods",
+      "metric": "auc",
+      "n_datasets": 11,
+      "n_methods": 5,
+      "friedman_chi2": 32.21818181818182,
+      "friedman_p": 1.7263849591586383e-06,
+      "critical_difference": 1.8390651056715637,
+      "mean_ranks": {
+        "oifor": 2.1818181818181817,
+        "asdifor": 1.4545454545454546,
+        "hst": 3.909090909090909,
+        "rrcf": 2.6363636363636362,
+        "loda": 4.818181818181818
+      },
+      "alpha": 0.05,
+      "interpretation": "Dataset blocks; asymptotic Friedman/Nemenyi. Timing inference is exploratory because hardware and concurrency differed."
+    },
+    {
+      "group": "all_methods",
+      "metric": "time",
+      "n_datasets": 11,
+      "n_methods": 5,
+      "friedman_chi2": 36.14545454545453,
+      "friedman_p": 2.701015467548765e-07,
+      "critical_difference": 1.8390651056715637,
+      "mean_ranks": {
+        "oifor": 1.0,
+        "asdifor": 2.727272727272727,
+        "hst": 3.3636363636363638,
+        "rrcf": 5.0,
+        "loda": 2.909090909090909
+      },
+      "alpha": 0.05,
+      "interpretation": "Dataset blocks; asymptotic Friedman/Nemenyi. Timing inference is exploratory because hardware and concurrency differed."
+    },
+    {
+      "group": "sensitivity_without_loda",
+      "metric": "auc",
+      "n_datasets": 11,
+      "n_methods": 4,
+      "friedman_chi2": 17.945454545454538,
+      "friedman_p": 0.00045139107703566294,
+      "critical_difference": 1.414205446516012,
+      "mean_ranks": {
+        "oifor": 2.1818181818181817,
+        "asdifor": 1.4545454545454546,
+        "hst": 3.727272727272727,
+        "rrcf": 2.6363636363636362
+      },
+      "alpha": 0.05,
+      "interpretation": "Dataset blocks; asymptotic Friedman/Nemenyi. Timing inference is exploratory because hardware and concurrency differed."
+    },
+    {
+      "group": "sensitivity_without_loda",
+      "metric": "time",
+      "n_datasets": 11,
+      "n_methods": 4,
+      "friedman_chi2": 29.945454545454538,
+      "friedman_p": 1.4170014874035034e-06,
+      "critical_difference": 1.414205446516012,
+      "mean_ranks": {
+        "oifor": 1.0,
+        "asdifor": 2.3636363636363638,
+        "hst": 2.6363636363636362,
+        "rrcf": 4.0
+      },
+      "alpha": 0.05,
+      "interpretation": "Dataset blocks; asymptotic Friedman/Nemenyi. Timing inference is exploratory because hardware and concurrency differed."
+    }
+  ]
+}
