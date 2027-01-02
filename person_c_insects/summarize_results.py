@@ -131,7 +131,7 @@ def format_plot(medians, reference, output):
     count = 2 if reference is None else 3
     fig, axes = plt.subplots(1, count, figsize=(4.55 * count, 4.65), sharex=True, sharey=True)
     panels = [
-        (medians[medians.features == dimensions], f"{dimensions} features", "3 runs per method", "median_local_auc")
+        (medians[medians.features == dimensions], f"{dimensions} features", "3 runs per method", "auc_from_median_score")
         for dimensions in DIMENSIONS
     ]
     if reference is not None:
@@ -231,13 +231,24 @@ def summarize(data, runs, output, archive_path, download_reference):
     if reference is not None:
         write_csv(reference, reference_path, gzip=True)
         paired = medians.merge(reference, on=["model", "sample_center"], suffixes=("", "_archive"), validate="many_to_one")
-        paired["absolute_error"] = (paired.median_local_auc - paired.median_local_auc_archive).abs()
-        comparison = paired.groupby(["model", "features"], sort=False).agg(
-            archive_runs=("archive_runs", "first"),
-            median_reproduced_local_auc=("median_local_auc", "median"),
-            median_archive_local_auc=("median_local_auc_archive", "median"),
-            mean_absolute_curve_difference=("absolute_error", "mean"),
-        ).reset_index()
+        # The authors' plotting script takes the median score of each sample over the runs,
+        # then computes the local AUC. The report uses this order. The other order is kept as a check.
+        comparisons = []
+        for aggregation, column in (
+            ("auc_of_median_scores", "auc_from_median_score"),
+            ("median_of_run_aucs", "median_local_auc"),
+        ):
+            paired["ours"], paired["archive"] = paired[column], paired[f"{column}_archive"]
+            paired["absolute_error"] = (paired.ours - paired.archive).abs()
+            table = paired.groupby(["model", "features"], sort=False).agg(
+                archive_runs=("archive_runs", "first"),
+                median_reproduced_local_auc=("ours", "median"),
+                median_archive_local_auc=("archive", "median"),
+                mean_absolute_curve_difference=("absolute_error", "mean"),
+            ).reset_index()
+            table.insert(2, "reproduced_runs", len(SEEDS))
+            comparisons.append(table.assign(aggregation=aggregation))
+        comparison = pd.concat(comparisons, ignore_index=True)
         write_csv(comparison, output / "insects_reference_comparison.csv")
 
     write_csv(pd.DataFrame(run_summaries), output / "insects_run_summary.csv")

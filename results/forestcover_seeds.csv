@@ -1,0 +1,11 @@
+method,dataset,seed,config,auc,time
+oifor,forestcover,0,{},0.820349,82.319
+oifor,forestcover,1,{},0.838562,176.485
+oifor,forestcover,2,{},0.827171,159.064
+oifor,forestcover,3,{},0.928542,171.103
+oifor,forestcover,4,{},0.947075,183.195
+oifor,forestcover,5,{},0.866656,86.044
+oifor,forestcover,6,{},0.868564,178.773
+oifor,forestcover,7,{},0.908645,158.376
+oifor,forestcover,8,{},0.950849,178.404
+oifor,forestcover,9,{},0.867608,183.755

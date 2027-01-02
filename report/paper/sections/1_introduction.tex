@@ -1,0 +1,12 @@
+\section{Introduction}
+An anomaly detector for a data stream has to score each point soon after it arrives, keep only a small part of the past in memory, and follow the data when they change. Isolation Forest~\cite{liu2008} was designed for a fixed dataset: it isolates points with random cuts, and the points that are isolated quickly are the suspicious ones. A direct streaming version, asdIFOR~\cite{ding2013}, rebuilds the forest at regular intervals, which is slow.
+
+Online Isolation Forest (oIFOR)~\cite{leveni2024} updates its trees instead of rebuilding them. When a point arrives the trees can grow, and when an old point is forgotten they can shrink. The authors report an accuracy close to the best streaming methods, with the lowest run time of the five methods they compare.
+
+We reproduce this work and ask four questions.
+\begin{itemize}
+\item Does the public code do what the paper describes? (Section~\ref{sec:code})
+\item Do we find the published accuracy and speed on stationary data? (Section~\ref{sec:bench})
+\item How much do the results depend on the settings, and what happens when the data drift? (Sections~\ref{sec:sens} and~\ref{sec:drift})
+\item The window size is a compromise between fast adaptation and precise trees. Does a forest that mixes a short and a long window do better? (Section~\ref{sec:ext})
+\end{itemize}

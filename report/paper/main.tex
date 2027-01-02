@@ -1,0 +1,36 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage[scaled=.92]{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,margin=1.9cm,columnsep=.75cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,microtype,array,tabularx,caption,titlesec,enumitem,url}
+\definecolor{ink}{HTML}{1F2328}\definecolor{acc}{HTML}{B34700}\definecolor{frz}{HTML}{3B6EA8}
+\usepackage[colorlinks,linkcolor=frz,citecolor=frz,urlcolor=frz]{hyperref}
+\color{ink}\graphicspath{{fig/}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt}{4pt}\titlespacing*{\subsection}{0pt}{8pt plus 2pt}{3pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlength{\parskip}{3pt plus 1pt}\setlength{\parindent}{0pt}
+\setlist{leftmargin=1.2em,itemsep=2pt,topsep=2pt}
+\renewcommand{\topfraction}{.9}\renewcommand{\dbltopfraction}{.9}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.8}
+\hypersetup{pdftitle={Reproducing Online Isolation Forest},pdfauthor={Mohamed Yassine AOUIDET, Obeye ESSAADANI, Youssef EL MOURID}}
+\begin{document}
+\twocolumn[{\raggedright
+{\LARGE\bfseries Reproducing Online Isolation Forest: the speed holds, the depth formula differs from the code, and mixing two windows does not beat one long window\par}
+\vspace{9pt}{\normalsize\textbf{Mohamed Yassine AOUIDET, Obeye ESSAADANI, Youssef EL MOURID}\par}
+\vspace{2pt}{\small Data Stream Processing, M2 Data Science, Institut Polytechnique de Paris. Project P1O1.\par}
+\vspace{6pt}{\color{acc}\hrule height 1pt}\vspace{8pt}
+\input{sections/0_abstract}
+\vspace{8pt}{\color{acc}\hrule height .4pt}\vspace{14pt}}]
+\input{sections/1_introduction}
+\input{sections/2_method}
+\input{sections/3_paper_vs_code}
+\input{sections/4_setup}
+\input{sections/5_benchmark}
+\input{sections/6_sensitivity}
+\input{sections/7_drift}
+\input{sections/8_extension}
+\input{sections/9_limits_conclusion}
+\input{sections/10_contributions}
+\input{sections/references}
+\end{document}

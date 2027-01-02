@@ -1,0 +1,15 @@
+\section{Limitations}
+\textbf{Number of runs.} Most of our experiments use fewer runs than the paper. The five largest datasets have a single seed in the benchmark, so we cannot give their variation. We met this risk twice: the single seed of oIFOR on ForestCover was the lowest of ten, and the first lead of the mixed forest disappeared with 30 seeds. The study of the settings covers five datasets only.
+
+\textbf{Protocol.} Each batch is learned before it is scored, as in the paper, so a point has already changed the model when it gets its score. HST knows the range of the data in advance. SMTP has only 30 anomalies, and the 2,500 points after the first change of INSECTS contain only 13, so these AUC values vary a lot.
+
+\textbf{Depth.} The formula acts on the depth limit and on the leaf term together, and we did not separate them. We changed the settings one at a time and did not test combinations.
+
+\textbf{Extension.} We tested one mixed forest with fixed weights, on one synthetic type of change. The short and long settings differ in both $\omega$ and $\eta$. The mixed forest also stores up to 5,120 points, against 2,048 for the default.
+
+\section{Conclusion}
+The main claims of the paper hold in our reproduction. oIFOR is faster than the four other methods, with an AUC close to the published one. It is a good choice when speed matters. When accuracy matters more, asdIFOR has the best mean rank, and on the five longest streams it is only 1.7 to 2.8 times slower. Its large delay on short streams comes mostly from the way PySAD starts it.
+
+Reading the code was as useful as running it. The code uses a depth limit of 3 and the paper gives 6, and the published values match the code. The formula of the paper improves the AUC on three of five datasets and never lowers it significantly, for a run 14\% to 20\% longer. The published drift experiment matches 10 features and not 33. Anyone who compares a new method with oIFOR should say which version was used.
+
+Mixing two windows did not help. A single window of 4096 points is simpler, and it did at least as well as the mixed forest in every test. The next step would be to run INSECTS with 30 seeds, and to choose the weights of the two groups during the stream, with a rule that does not use the labels.

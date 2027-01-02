@@ -1,0 +1,72 @@
+\section{Reproduction on stationary data}\label{sec:bench}
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4.6pt}
+\caption{Median AUC over the seeds shared by all methods, next to the median published in the paper. Bold marks our best method. With one seed, the value is a single run.}\label{tab:bench}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{oIFOR} & \multicolumn{2}{c}{asdIFOR} & \multicolumn{2}{c}{HST} & \multicolumn{2}{c}{RRCF} & \multicolumn{2}{c}{LODA}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+Dataset & Seeds & ours & paper & ours & paper & ours & paper & ours & paper & ours & paper\\
+\midrule
+\input{tab/benchmark}\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{benchmark}
+\caption{Left: our median AUC against the published one, one mark per dataset. Marks on the grey line are a perfect reproduction. Right: median time to learn and score a whole dataset, on logarithmic scales.}
+\label{fig:bench}
+\end{figure*}
+
+\subsection{Four of the five methods match the paper}
+For oIFOR, asdIFOR, HST and RRCF, our AUC is close to the published one (Table~\ref{tab:bench}, Figure~\ref{fig:bench}). The mean absolute gap is 0.0089 over the 44 comparisons. Even the failures are reproduced: HST falls to 0.010 on Mulcross, where the paper gives 0.011.
+
+The largest gap is oIFOR on ForestCover, 0.820 against 0.887. This value comes from a single seed, so we ran oIFOR with ten seeds on this dataset (\texttt{results/\allowbreak forestcover\_seeds.csv}). These extra runs are not part of the 279 runs of the benchmark. The AUC goes from 0.820 to 0.951, with a median of 0.868. The benchmark seed is the lowest of the ten, and with ten seeds the gap is 0.019. We kept the single-seed value in Table~\ref{tab:bench}, because the other methods have only one seed there.
+
+\subsection{oIFOR is second in accuracy}
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Mean rank over the eleven datasets (1 is best).}\label{tab:ranks}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{AUC} & \multicolumn{2}{c}{Time}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Method & ours & paper & ours & paper\\
+\midrule
+\input{tab/ranks}\end{tabular}
+\end{table}
+
+asdIFOR has the best AUC on the six smaller datasets. oIFOR is the best on Mulcross, Http and Donors, and RRCF on Fraud and ForestCover. The order of the mean ranks is the same as in the paper (Table~\ref{tab:ranks}).
+
+The methods differ overall (Friedman test, $p<0.001$). The Nemenyi test needs a rank gap of 1.84. It separates oIFOR from LODA ($p<0.001$), but not from asdIFOR ($p=0.82$), RRCF ($p=0.96$) or HST ($p=0.08$). This does not show that these methods are equivalent, because eleven datasets give the test little power. Without LODA, oIFOR is also significantly better than HST ($p=0.026$).
+
+\subsection{oIFOR is the fastest on every dataset}
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{2.1pt}
+\caption{Median time in seconds. The last column compares oIFOR with the second fastest method.}\label{tab:time}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Dataset & oIFOR & asd. & HST & RRCF & LODA & Gain\\
+\midrule
+\input{tab/time}\end{tabular}
+\end{table}
+
+The speed claim of the paper holds on the eleven datasets (Table~\ref{tab:time}). oIFOR is 17 to 55 times faster than RRCF. On Http, it needs 5 minutes, against 3.6 hours for RRCF.
+
+The advantage over asdIFOR depends on the size of the data. It falls from a factor of 34 on Satellite to 1.7 on Donors. The published times show the same trend, from 21 to 2.2. The machines were not identical, so these times describe our runs and are not a controlled comparison.
+
+\textbf{Where the gain comes from.} In PySAD, asdIFOR trains a new forest at every point until its first window of 2,048 points is full, and then one forest every 2,048 points. We timed the two parts separately on one machine (Table~\ref{tab:start}). The start costs about 85 seconds on every dataset, which is 97\% of the time on Satellite. After it, asdIFOR is about as fast as oIFOR on the three smallest datasets, and close to two times slower on the three others. The large factors on short streams therefore measure this start more than the cost of following a stream.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Time in seconds for the first 2,100 points and for the rest of the stream, on one machine. Median of three seeds, one seed for Donors.}\label{tab:start}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{First 2,100 points} & \multicolumn{2}{c}{Rest of the stream}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Dataset & asdIFOR & oIFOR & asdIFOR & oIFOR\\
+\midrule
+\input{tab/startup}\end{tabular}
+\end{table}
+
+\subsection{Why LODA stays at 0.500}
+LODA gives an AUC of exactly 0.500 in all 51 runs, while the paper reports up to 0.731. We found the reason in the code of PySAD 0.2.0. For every new point, the method picks random coefficients of each projection and sets them to zero, and it never draws new ones. In a simulation of this rule, a projection is completely zero after about 3 points, and always within 10. All points then get the same score. We kept this result as it is, and we do not use it to judge LODA. The published values probably come from a different version of the method.

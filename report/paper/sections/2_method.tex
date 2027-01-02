@@ -1,0 +1,25 @@
+\section{How the algorithm works}
+oIFOR keeps $\tau$ random trees and a buffer with the last $\omega$ points. Each node stores two things only: the number $h$ of buffered points that passed through it, and the smallest box that contains them.
+
+\subsection{Learning and forgetting}
+A new point goes down each tree and updates the counts and boxes on its path. A leaf at depth $k$ is split when it holds enough points and is not too deep:
+\begin{equation}
+h \ge \eta\,2^{k}\quad\text{and}\quad k<\delta .
+\label{eq:split}
+\end{equation}
+The threshold doubles at each level, so dense regions are cut finely and the trees stay small. To split, the algorithm draws a random feature and a random cut value. The node did not keep its points, so it draws $h$ new ones uniformly in its box and uses them to fill the two children.
+
+When the buffer is full, the oldest point is removed. It goes down each tree and lowers the counts. An internal node whose count falls below $\eta\,2^{k}$ is merged back into a leaf.
+
+\subsection{Score}
+Few points fall near an anomaly, so it stops in a shallow leaf. If $x$ reaches a leaf at depth $k$ that holds $h$ points, its depth is $k+c(h,\eta)$, where the second term stands for the levels that were not built. The score uses the mean depth $E(D)$ over the trees:
+\begin{equation}
+s(x)=2^{-E(D)/c(\omega,\eta)},\qquad c(n,\eta)=\log_2\frac{n}{\eta}.
+\label{eq:score}
+\end{equation}
+A score near 1 means that $x$ is easy to isolate. The paper also sets the depth limit with this function: $\delta=c(\omega,\eta)$.
+
+\subsection{Advantages and limitations}
+The cost is $O(n\,\tau\log_2(\omega/\eta))$ for $n$ points, and the memory does not grow with $n$. The forest is never rebuilt, and the range of the data does not have to be known in advance.
+
+There are also limitations. The buffer must be stored. The user has to choose $\omega$ and $\eta$ by hand, and the authors leave the choice of $\eta$ to future work. The method assumes that anomalies do not form dense groups. Finally, removing a point lowers the count of a leaf but does not shrink its box, so a leaf can keep covering a region that the stream has left.

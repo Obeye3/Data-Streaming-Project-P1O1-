@@ -1,0 +1,65 @@
+\section{What the settings change}\label{sec:sens}
+Here we use five datasets (all in Table~\ref{tab:data} except NYC Taxi) and 30 seeds. The reference is the authors' code with $\tau=32$, $\omega=2048$ and $\eta=32$. We change one setting at a time: the depth formula, $\eta$, $\omega$ and $\tau$. This gives 15 configurations and 2,250 runs, with 14 comparisons per dataset. It is a sensitivity study and not a tuning: all AUC values are measured on the same streams, so the best value in a figure is not a recommended setting.
+
+\subsection{The published values match base 4, but base 2 is often better}
+The paper reports the median AUC over 30 runs. Table~\ref{tab:depth} compares it with our medians. With the code's formula, we are within 0.003 of the paper on all five datasets. With the formula written in the paper, the gap reaches 0.076 on Annthyroid and 0.025 on SMTP. This strongly suggests that the published results were produced with base 4.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{AUC over 30 seeds with the two depth formulas. ``Publ.'' is the median given in the paper, and $p$ the corrected $p$-value of the paired difference.}\label{tab:depth}
+\setlength{\tabcolsep}{2.6pt}\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & Publ. & \multicolumn{2}{c}{Our median} & \multicolumn{2}{c}{Our mean} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & & $\log_4$ & $\log_2$ & $\log_4$ & $\log_2$ & $p$\\
+\midrule
+\input{tab/depth}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{depth_effect}
+\caption{Effect of the paper's formula. Grey dots are the 30 seeds. Orange marks are the mean difference and its 95\% interval, filled when significant.}
+\label{fig:effect}
+\end{figure}
+
+The formula of the paper gives a higher AUC on Annthyroid ($+0.061$), SMTP ($+0.027$) and Mammography ($+0.025$). These gains are significant (Figure~\ref{fig:effect}). There is no significant difference on Shuttle and Satellite. The gain is not the same for every seed: the paper's formula wins in 27 of 30 runs on Annthyroid, but in 21 of 30 on SMTP. The deeper trees make a run 14\% to 20\% longer, measured with four runs in parallel.
+
+\subsection{Large leaves and short windows lower the AUC}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{sensitivity}
+\caption{Mean change in AUC when one setting moves away from its default (black diamond), with 95\% intervals over 30 paired seeds. Orange filled marks are significant after correction. The vertical scale differs between datasets.}
+\label{fig:sens}
+\end{figure*}
+
+\textbf{Leaf size.} The clearest effect is at $\eta=128$, which is significantly worse on four datasets, by 0.010 to 0.061 (Figure~\ref{fig:sens}, bottom). On SMTP the loss of 0.029 is not significant. With $\eta=16$ the AUC is significantly higher on Annthyroid ($+0.053$), Mammography ($+0.025$) and Shuttle ($+0.003$), and there is no significant loss on the other two.
+
+\textbf{Window.} The authors warn that a small $\omega$ gives a coarse model. Our results agree with this: 256 and 512 are significantly worse on Satellite, Shuttle and SMTP, by 0.006 to 0.057. A window of 4096 is significantly better than 2048 on four datasets, but by 0.020 at most. For $\omega=8192$, Annthyroid and Satellite have fewer points than the window, so nothing is ever forgotten.
+
+\textbf{Number of trees.} Eight trees are significantly worse on three datasets (Table~\ref{tab:trees}). Going from 32 to 128 trees takes about four times longer, and the only sizeable significant gain is on Mammography ($+0.026$). It does make the results more stable: the standard deviation between seeds falls on all five datasets.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Change in mean AUC from 32 trees, and standard deviation between seeds with 32 and 128 trees. A star marks a significant change.}\label{tab:trees}
+\begin{tabular}{@{}lrrcc@{}}
+\toprule
+ & \multicolumn{2}{c}{Change in AUC} & \multicolumn{2}{c}{Std.\ deviation}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$\tau=$ & 8 & 128 & 32 & 128\\
+\midrule
+\input{tab/trees}
+\end{tabular}
+\end{table}
+
+\subsection{Why the default window is a low point on two datasets}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{threshold}
+\caption{Exploratory test. Change in AUC from $\omega=2048$ (black diamond) with 95\% intervals. The dashed line marks where the depth limit of the code passes 3. The orange square is $\omega=2048$ with the limit held at 3.}
+\label{fig:thr}
+\end{figure*}
+
+On Annthyroid and Mammography, $\omega=2048$ gives a lower AUC than both 1024 and 4096. We looked for a reason in the depth limit. During learning the window holds up to $\omega+100$ points, so the limit $\log_4((\omega+100)/32)$ passes 3 just above $\omega=1948$. From there, leaves may reach depth 4.
+
+We tested four windows around this value, and also $\omega=2048$ with the limit held at 3 (Figure~\ref{fig:thr}). Holding the limit raises the AUC on Annthyroid by 0.017 ($p=0.001$, corrected for the five comparisons of this test), which is most of the gap. On Mammography the gain of 0.009 is not significant ($p=0.14$). On Satellite the effect is reversed: the AUC falls by 0.004 ($p=0.004$). There is no effect on Shuttle and SMTP. The extra level therefore explains the low point on Annthyroid only. We did not test why the AUC rises again for larger windows.
+
+We chose these windows after seeing the first results, on the same data, so this analysis is exploratory.

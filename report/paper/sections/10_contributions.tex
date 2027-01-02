@@ -1,0 +1,18 @@
+\section*{Contributions}
+\textbf{Mohamed Yassine AOUIDET} set up the repository, the oIFOR wrapper, the seeds and the common runner. He compared the paper with the code, ran the study of the settings and the depth tests, ran the benchmark on Mulcross and Fraud, and wrote Sections~\ref{sec:code} and~\ref{sec:sens}.
+
+\textbf{Obeye ESSAADANI} built the Python and Docker environment, connected the four PySAD baselines to the common runner, corrected the asdIFOR constructor locally, ran the benchmark on the six smaller datasets, Http and Donors, and did the statistical analysis of Section~\ref{sec:bench}. He also added the automatic checks on GitHub.
+
+\textbf{Youssef EL MOURID} wrote the data preparation script and the synthetic stream, reproduced the INSECTS experiment (Section~\ref{sec:drift}), ran the benchmark on ForestCover, and designed, implemented and evaluated the mixed forest (Section~\ref{sec:ext}).
+
+\section*{Code and reproduction}
+Code, seeds and raw results are in the \href{https://github.com/Obeye3/Data-Streaming-Project-P1O1-}{project repository}. The authors' code is included without changes, under its MIT licence. The main commands are:
+{\small\begin{itemize}\raggedright
+\item data: \texttt{python -m src.prepare\_data -{}-all}
+\item one run: \texttt{python -m src.run -{}-method oifor \mbox{-{}-dataset} satellite \mbox{-{}-seeds} 0}
+\item settings: \texttt{python -m src.ablation} and\\ \texttt{python -m src.depth\_threshold}
+\item extension: \texttt{python -m src.person\_c\_extension}. The option \texttt{-{}-seeds} gives the 30 seeds, saved in \texttt{results/\allowbreak extension\_30seeds}.
+\item INSECTS: the folder \texttt{person\_c\_insects}
+\item benchmark tables: \texttt{python -m src.analyze\_stationary}
+\item figures and tables: \texttt{python figures.py} in \texttt{report/paper}
+\end{itemize}}

@@ -1,0 +1,40 @@
+\section{The code is not exactly the algorithm of the paper}\label{sec:code}
+We read the public code next to the algorithms of the paper. Table~\ref{tab:diff} lists the differences that can affect the results.
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{6pt}
+\caption{Main differences between the paper and the public code. $\eta=32$ and $\omega=2048$ are the default values.}
+\label{tab:diff}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{Paper} & \textbf{Code} & \textbf{Consequence}\\
+\midrule
+Function $c(n,\eta)$ & $\log_2(n/\eta)$ & $\log(n/\eta)/\log(2\times 2)=\log_4(n/\eta)$ & Depth limit, leaf term and score scale are all halved\\[2pt]
+Points counted in $c$ & Window size $\omega$, constant & Points held at that moment & The limit grows until the window is full\\[2pt]
+Window while learning & Never more than $\omega$ points & Up to $\omega+100$ points, because a batch is learned before the oldest points are removed & The limit briefly reaches 3.03, which lets leaves reach depth 4\\[2pt]
+Cut value & Drawn in the box, before the new points are sampled & Drawn between the smallest and largest sampled point & The cut always lies inside the sampled points\\[2pt]
+INSECTS data & 33 features & The script keeps the first 10 columns & Changes the drift experiment (Section~\ref{sec:drift})\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{depth_limit}
+\caption{Depth limit in the paper (blue) and in the code (orange), and the average depth that the paper derives in its complexity analysis (grey). Dots mark the default window.}
+\label{fig:limit}
+\end{figure}
+
+The first row matters most. The code divides by the logarithm of twice the branching factor, which is 2, so it uses base 4. With the default settings the limit is
+\[
+\log_2\tfrac{2048}{32}=6\ \text{(paper)},\qquad \log_4\tfrac{2048}{32}=3\ \text{(code)}.
+\]
+The trees of the code still reach depth 4, because the limit passes 3 for a moment each time a batch is learned. We measured this at the end of the stream (3 seeds per dataset). In the code, the deepest leaves are at depth 4 and hold 83\% to 88\% of the points. With the paper's formula they are at depth 6, and the mean depth of a point rises from about 3.8 to between 4.4 and 4.9.
+
+The paper is not consistent on this point. It calls $c(\omega,\eta)$ the average depth of a tree, but its own derivation gives $\lfloor\frac12\log_2(\omega/\eta)+1\rfloor$, which is 4 here and not 6. Since $\log_4 x=\frac12\log_2 x$, the code follows the main term of that derivation (Figure~\ref{fig:limit}).
+
+The base also changes what a split does to the score. Take a leaf at depth $k$ with $h$ points, and split it into two equal halves. As long as each half keeps at least $\eta$ points, the depth given to them changes by
+\[
+1+c(h/2,\eta)-c(h,\eta)=
+\begin{cases}0 & \text{base 2}\\[1pt] \tfrac12 & \text{base 4.}\end{cases}
+\]
+With base 2, an even split leaves the score unchanged, and only uneven splits carry information. With base 4, every split adds depth by itself. The result then depends more on whether a leaf was allowed to split.

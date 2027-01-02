@@ -1,0 +1,26 @@
+\section{Reproduction under drift}\label{sec:drift}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth,trim=0 0 0 38,clip]{insects_figure7}
+\caption{INSECTS: AUC of the median scores in a sliding window of 5,000 points. Left and middle: our runs with 10 and 33 features. Right: the scores released by the authors. Dotted lines mark the five changes.}
+\label{fig:insects}
+\end{figure*}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{INSECTS: median of the sliding AUC, and mean absolute gap to the curve computed from the authors' released scores.}\label{tab:insects}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Median AUC} & \multicolumn{2}{c}{Mean gap}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Method & released & 10 f. & 33 f. & 10 f. & 33 f.\\
+\midrule
+\input{tab/insects}\end{tabular}
+\end{table}
+
+The paper describes INSECTS with 33 features, but the authors' script keeps only the first 10 columns. We ran the five methods on both versions, with three seeds. As in the authors' plotting script, we take the median score of each point over the runs, and then compute the AUC in a window of 5,000 points that slides along the stream.
+
+\textbf{The published figure corresponds to 10 features.} With 10 features, our curves stay close to the released ones for all methods except LODA (Table~\ref{tab:insects}, Figure~\ref{fig:insects}). With 33 features, the gap is 5 to 10 times larger. The four methods agree on this, which strongly suggests that the published figure was made with 10 features. The opposite order, with one AUC per run and then the median, gives the same conclusion: for oIFOR, the gap is 0.018 with 10 features and 0.059 with 33. The released archive does not give the number of features, so we cannot be certain. These four methods also have a lower median AUC with 33 features.
+
+\textbf{No method keeps its AUC after a change.} This is also what the paper reports. Around the first change, the AUC of oIFOR falls from 0.918 to 0.786 with 10 features, and from 0.840 to 0.691 with 33. The change near point 142,000 is the hardest: with 33 features, oIFOR falls below 0.5 for a while, which is worse than a random order.
+
+The results also depend strongly on the seed. With 33 features, the AUC of oIFOR over the whole stream goes from 0.620 to 0.723 over the three seeds. We do not compare run times on INSECTS. To make these runs feasible, HST and RRCF were rewritten as compiled code, and a test checks that they give the same scores as the original libraries on a sample of the stream.

@@ -1,0 +1,39 @@
+\section{Experimental setup}
+\textbf{Data.} Table~\ref{tab:data} lists the datasets. We use the eleven stationary datasets of the paper, in the files released by the authors. Two files differ slightly from the sizes given in the paper (Annthyroid, 7,200 points instead of 6,832, and Http, 567,498 instead of 567,497), and we kept the released files. INSECTS~\cite{souza2020} contains five known changes, caused by the temperature. We also generated a stream with one sudden change: normal points and anomalies follow two Gaussians centred at $(0,0)$ and $(0,4)$, and both move by $(4,1.5)$ after 15,000 points.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Datasets. The last two are streams that change over time.}\label{tab:data}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Dataset & Points & Features & Anomalies & Rate\\
+\midrule
+Satellite & 6,435 & 36 & 2,036 & 31.64\%\\
+Annthyroid & 7,200 & 6 & 534 & 7.42\%\\
+NYC Taxi & 10,273 & 48 & 536 & 5.22\%\\
+Mammography & 11,183 & 6 & 260 & 2.32\%\\
+Shuttle & 49,097 & 9 & 3,511 & 7.15\%\\
+SMTP & 95,156 & 3 & 30 & 0.03\%\\
+Mulcross & 262,144 & 4 & 26,214 & 10.00\%\\
+Fraud & 284,807 & 29 & 492 & 0.17\%\\
+ForestCover & 286,048 & 10 & 2,747 & 0.96\%\\
+Http & 567,498 & 3 & 2,211 & 0.39\%\\
+Donors & 619,326 & 10 & 36,710 & 5.93\%\\
+\midrule
+INSECTS & 212,514 & 33 & 11,701 & 5.51\%\\
+Synthetic & 30,000 & 2 & 1,651 & 5.50\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Methods.} We compare the authors' oIFOR code with four baselines from PySAD~\cite{pysad2020}: asdIFOR~\cite{ding2013}, Half-Space Trees (HST)~\cite{tan2011}, Robust Random Cut Forest (RRCF)~\cite{guha2016} and LODA~\cite{pevny2016}. All use the settings of the paper: 32 trees or projections, $\omega=2048$ and $\eta=32$ for oIFOR, a window of 2048 and samples of 256 for asdIFOR, a window of 250 and depth 15 for HST, 256 points per tree for RRCF, and 100 bins for LODA. As in the authors' scripts, HST receives the range of each feature over the whole stream, which a real stream would not give.
+
+\textbf{Protocol.} Points arrive in batches of 100. Each batch is learned and then scored, as in the paper. Labels are used only to compute the ROC AUC. Stationary datasets are shuffled, and drifting streams keep their order. A seed fixes the order of the points and the randomness of the model, so all methods see the same stream for a given seed.
+
+\textbf{Number of runs.} The paper uses 30 runs everywhere. We use 30 for the study of the settings and 3 on INSECTS. In the benchmark, we compare the methods on the seeds that all five have in common: 10 on the four smallest datasets, 3 on Shuttle and SMTP, and 1 on the five largest, because one pass of the five methods over the eleven datasets takes about 21 hours. This gives 255 matched runs out of 279.
+
+\textbf{Statistics.} In the benchmark, we compare the methods with the Friedman and Nemenyi tests over the datasets~\cite{demsar2006}, as the paper does. For the settings, we compare each configuration with the default seed by seed, using the Wilcoxon signed-rank test and the Holm correction~\cite{holm1979}. ``Significant'' means a corrected $p$-value below 0.05.
+
+\textbf{Hardware.} The benchmark ran on Google Colab CPUs. The five large datasets were shared between the three of us, on machines with 2 or 8 cores (Intel Xeon or AMD EPYC), and Http and Donors ran at the same time. The study of the settings ran on a laptop (AMD Ryzen 7 6800HS). No experiment used a GPU.
+
+\textbf{Check between machines.} Two of us ran oIFOR separately, on different computers and Python versions. The 43 runs that we have in common give the same AUC to six decimals.

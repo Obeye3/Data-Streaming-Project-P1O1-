@@ -1,0 +1,43 @@
+\section{Extension: a forest with two windows}\label{sec:ext}
+\subsection{Idea and settings}
+The window sets a compromise. A short window forgets the old data quickly, and a long one gives more precise trees. No single value of $\omega$ or $\eta$ was the best everywhere in Section~\ref{sec:sens}. We therefore test a forest that contains both.
+
+The mixed forest has 16 trees with $\omega=1024$ and $\eta=16$, and 16 trees with $\omega=4096$ and $\eta=32$. Both groups learn the same batches. Each group computes its own score with its own normalisation, and the final score is the geometric mean:
+\begin{equation}
+s_{\text{mix}}(x)=\sqrt{s_{\text{short}}(x)\,s_{\text{long}}(x)} .
+\end{equation}
+We compare it with three forests of 32 trees that use one setting only: default $(2048,32)$, short $(1024,16)$ and long $(4096,32)$. The settings were chosen from the results on stationary data, before we looked at the drift scores.
+
+We use INSECTS with 33 features, the synthetic stream, and Satellite as a case without drift. We report the AUC over the whole stream and the AUC on the first 2,500 points after each change, averaged over the changes. A first test used three seeds. We then ran 30 seeds on the synthetic stream and on Satellite. INSECTS stays at three seeds.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{extension}
+\caption{The four forests. Left: AUC over the whole stream, one small dot per seed and the median as a large dot. Right: median AUC of three seeds on INSECTS in a sliding window, with dotted lines at the five changes. The short setting is left out of the right panel for clarity.}
+\label{fig:ext}
+\end{figure*}
+
+\subsection{The mixed forest does not win}
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Median AUC of the four forests over the whole stream, and on the first 2,500 points after a change. INSECTS uses 3 seeds, the others 30.}\label{tab:ext}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{INSECTS} & \multicolumn{2}{c}{Synthetic} & Satellite\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-6}
+Forest & whole & after & whole & after & whole\\
+\midrule
+\input{tab/extension}\end{tabular}
+\end{table}
+
+Table~\ref{tab:ext} and Figure~\ref{fig:ext} give the results. We compare the mixed forest with the three others on the 30 seeds, with the Holm correction over the three tests.
+
+\textbf{Synthetic stream.} There is no significant difference between the mixed forest and the others, over the whole stream or after the change. With the first three seeds, the mixed forest had the best AUC (0.962). This advantage disappeared with 30 seeds, so it came from the choice of the seeds.
+
+\textbf{Satellite.} The mixed forest is significantly worse than the long window, by 0.020 on average ($p=0.015$).
+
+\textbf{INSECTS.} The mixed forest has the lowest median AUC, 0.698 against 0.775 for the long window. With three seeds this is only descriptive.
+
+\subsection{A long window is better after a change}
+We expected the short window to react better. We observe the opposite. Just after a change, the long window has the best median AUC on both drifting streams: 0.739 against 0.683 for the default on INSECTS, and 0.957 against 0.942 on the synthetic stream. In the second case it beats the default for 28 of 30 seeds, by 0.014 on average. The short window is the worst in both cases.
+
+On these streams, more memory helps more than fast forgetting. One possible reason is that a short window has too few points to build precise trees, as in Section~\ref{sec:sens}. The mixed forest then averages a good group with a weaker one, and each group has only 16 trees. We did not separate these two effects.
